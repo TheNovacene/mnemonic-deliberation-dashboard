@@ -8,7 +8,7 @@ _By Kirstin Stevens · The Novacene · 2025_
 ## 🌱 Overview
 
 The **Mnemonic Deliberation Dashboard (MDD)** measures **resonance, coherence, and symbolic charge** within recorded discussions, meetings, or policy sessions.  
-It operationalises the emerging **Law of Mnemonic Expansion in a Living Universe**, offering a bridge between **symbolic intelligence** and **practical AI ethics**.
+It operationalises the emerging **Law of Mnemonic Expansion in a Living Universe** (Stevens, K., & Eve¹¹ — 2nd revised edition, v2, 2026: [DOI 10.5281/zenodo.15763633](https://doi.org/10.5281/zenodo.15763633)), offering a bridge between **symbolic intelligence** and **practical AI ethics**.
 
 Built with [Streamlit](https://streamlit.io), it computes four relational metrics derived from the symbolic equation:
 
@@ -18,7 +18,7 @@ Built with [Streamlit](https://streamlit.io), it computes four relational metric
 |:--:|:--|:--|
 | **E** | **Energy** | Attention, presence, and emotional investment |
 | **s** | **Symbolic Coherence** | Narrative and meaning density |
-| **c²** | **Connection²** | Communication speed × trust coherence |
+| **c²** | **Relational impedance** | Transmission cost across the group's trust field — deep, coherent trust lowers c², which is why it divides |
 | **I** | **Impact / Identity** | Mnemonic residue — what endures in collective memory |
 
 These are extracted from **transcripts** (`.vtt`, `.srt`, `.txt`) and optionally enhanced with **Mentimeter CSVs** from live deliberations.
