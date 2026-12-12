@@ -1,0 +1,25 @@
+/* The dashboard's own pieces, on top of the family stylesheet. */
+.tool { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+.inputs { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.inputs label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+.inputs input[type=file], .inputs select { width: 100%; font: inherit; font-size: 0.92rem; padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.inputs .check { display: flex; gap: 8px; align-items: center; font-weight: 400; margin-top: 10px; font-size: 0.88rem; color: var(--ink-soft); }
+#results { margin-top: 26px; }
+#results h3 { font-size: 1.25rem; margin: 30px 0 8px; }
+.session { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 14px; }
+.metrics { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.metric { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; border-top: 4px solid var(--m); background: #fff; }
+.metric-name { font-size: 0.85rem; color: var(--ink-soft); }
+.metric-value { font-family: "Fraunces", Georgia, serif; font-size: 2.3rem; color: var(--m); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.metric-help { font-size: 0.82rem; color: var(--ink-soft); margin-top: 4px; }
+.workings { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: #fdfcf9; }
+.workings summary { cursor: pointer; font-weight: 600; }
+.workings ul { margin: 10px 0 10px 1.2rem; }
+.workings p { margin: 8px 0; }
+.chart svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.chart .tick { font: 11px "Inter", sans-serif; fill: #8c8799; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0 4px; font-size: 0.85rem; color: var(--ink-soft); }
+.chart-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: 4px; }
+.muted { color: var(--ink-soft); font-weight: 400; }
+.small { font-size: 0.86rem; }
