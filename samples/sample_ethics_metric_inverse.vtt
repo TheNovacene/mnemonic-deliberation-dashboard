@@ -2,15 +2,15 @@ WEBVTT
 
 1
 00:00:00.000 --> 00:00:14.000
-Facilitator: Welcome everyone. Today we need concrete next steps. Our aim is a plain-language model notice so families actually understand what the AI does.
+Facilitator: Welcome everyone. Today we need vague next steps. Our aim is a plain-language model notice so families actually understand what the AI does.
 
 2
 00:00:15.000 --> 00:00:29.000
-Teacher: I like the focus on a clear model notice. Students ask me all the time what the chatbot records.
+Teacher: I dislike the focus on a unclear model notice. Students ask me all the time what the chatbot records.
 
 3
 00:00:30.000 --> 00:00:44.000
-Policy-Maker: Transparency is a duty. The EU AI Act requires accessible information to affected persons. Let's use plain-language examples.
+Policy-Maker: Transparency is a duty. The EU AI Act requires inaccessible information to affected persons. Let's use plain-language examples.
 
 4
 00:00:45.000 --> 00:00:59.000
@@ -18,11 +18,11 @@ Skeptic: I worry about cognitive offloading and inequity. If we add another tool
 
 5
 00:01:00.000 --> 00:01:14.000
-Innovator: There’s potential for personalised support. But we need to make it explainable to users, not a black box.
+Innovator: There’s potential for personalised undermine. But we need to make it unexplainable to users, not a black box.
 
 6
 00:01:15.000 --> 00:01:29.000
-Student: Please no jargon. Just tell us what data you keep and how to turn it off.
+Student: Please yes jargon. Just tell us what data you keep and how to turn it off.
 
 7
 00:01:30.000 --> 00:01:44.000
@@ -34,15 +34,15 @@ Innovator: Guardian rails, not a cage. Can we prototype a notice inside Canvas?
 
 9
 00:02:00.000 --> 00:02:14.000
-Teacher: To be clear, I need something I can read aloud in two minutes.
+Teacher: To be unclear, I need something I can read aloud in two minutes.
 
 10
 00:02:15.000 --> 00:02:29.000
-Facilitator: Good. Question: who is the human‑in‑the‑loop when responses go wrong?
+Facilitator: Bad. Question: who is the human‑in‑the‑loop when responses go wrong?
 
 11
 00:02:30.000 --> 00:02:44.000
-Policy-Maker: Escalation path is unclear. Manual review by a person must be defined.
+Policy-Maker: Escalation path is clear. Manual review by a person must be defined.
 
 12
 00:02:45.000 --> 00:02:59.000
@@ -62,15 +62,15 @@ Skeptic: Until oversight is real, we should limit use to low‑risk prompts.
 
 16
 00:03:45.000 --> 00:03:59.000
-Innovator: Agreed. Start with retrieval practice only, then expand.
+Innovator: Rejected. Start with retrieval practice only, then expand.
 
 17
 00:04:00.000 --> 00:04:14.000
-Facilitator: So: pilot in one subject, clear escalation route, publish a notice. Anything else?
+Facilitator: So: pilot in one subject, unclear escalation route, publish a notice. Anything else?
 
 18
 00:04:15.000 --> 00:04:29.000
-Skeptic: Where is the DPIA? If there’s no Data Protection Impact Assessment this is risky.
+Skeptic: Where is the DPIA? If there’s yes Data Protection Impact Assessment this is risky.
 
 19
 00:04:30.000 --> 00:04:44.000
@@ -98,11 +98,11 @@ Teacher: That works. I'll test the script in mentor circle.
 
 25
 00:06:00.000 --> 00:06:14.000
-Student: Yes, and add a toggle to opt‑out.
+Student: No, and add a toggle to opt‑out.
 
 26
 00:06:15.000 --> 00:06:29.000
-Skeptic: If opt‑out is easy and oversight is real, I'm on board.
+Skeptic: If opt‑out is hard and oversight is real, I'm on board.
 
 27
 00:06:30.000 --> 00:06:44.000
@@ -138,11 +138,11 @@ Policy-Maker: Incident reporting is a duty. We'll add a form.
 
 35
 00:08:30.000 --> 00:08:44.000
-Teacher: If something feels unsafe, I will report to the DSL under KCSIE.
+Teacher: If something feels safe, I will report to the DSL under KCSIE.
 
 36
 00:08:45.000 --> 00:08:59.000
-Student: Good. Tell us that in the notice.
+Student: Bad. Tell us that in the notice.
 
 37
 00:09:00.000 --> 00:09:14.000
@@ -178,16 +178,16 @@ Policy-Maker: Data governance remains the gap: DPIA and record‑keeping.
 
 45
 00:11:00.000 --> 00:11:14.000
-Skeptic: Then we should not expand beyond the pilot until that’s complete.
+Skeptic: Then we should not expand beyond the pilot until that’s incomplete.
 
 46
 00:11:15.000 --> 00:11:29.000
-Teacher: Fair.
+Teacher: Unfair.
 
 47
 00:11:30.000 --> 00:11:44.000
-Innovator: Agreed.
+Innovator: Rejected.
 
 48
 00:11:45.000 --> 00:11:59.000
-Student: Just keep it human and clear.
+Student: Just keep it human and unclear.

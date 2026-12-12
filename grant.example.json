@@ -1,0 +1,7 @@
+{
+  "custodian": "The person who holds this transcript",
+  "reader": "claude-opus-5-5",
+  "purpose": "Judge uptake and policy duties for the Mnemonic Deliberation Dashboard, with quotes checked by code",
+  "action": "model.submit",
+  "expires": "2026-12-31T23:59:00Z"
+}

@@ -1,9 +1,43 @@
+# The Novacene family palette: paper, ink, Fraunces and Inter (hosted here, no third-party requests).
 [theme]
-base="light"
-primaryColor="#2F4858"
-font="sans serif"
+base = "light"
+primaryColor = "#8a4fbe"
+backgroundColor = "#faf8f3"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1d1a2e"
+font = "Inter, sans-serif"
+headingFont = "Fraunces, Georgia, serif"
+borderColor = "#e7e2d7"
+baseRadius = "14px"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-var.woff2"
+weight = "100 900"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-var-italic.woff2"
+weight = "100 900"
+style = "italic"
+
+[[theme.fontFaces]]
+family = "Fraunces"
+url = "app/static/fonts/fraunces-var.woff2"
+weight = "100 900"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fraunces"
+url = "app/static/fonts/fraunces-var-italic.woff2"
+weight = "100 900"
+style = "italic"
 
 [server]
-enableCORS = false
+enableStaticServing = true
 enableXsrfProtection = true
 headless = true
+
+[browser]
+gatherUsageStats = false

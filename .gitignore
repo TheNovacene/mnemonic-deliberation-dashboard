@@ -49,3 +49,7 @@ venv/
 
 LICENSES_TEMP/
 
+
+# Model readings contain quotes: they stay with the custodian
+reading*.json
+grant.json
