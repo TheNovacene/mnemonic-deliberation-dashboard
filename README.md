@@ -17,6 +17,8 @@ This dashboard is the reference implementation for the human interpretation surf
 
 **Maturity: early prototype.** The scores are heuristics, not verdicts. Nothing here has been tested on real deliberations.
 
+**Use it:** https://thenovacene.github.io/mnemonic-deliberation-dashboard/ (a static page: it scores the transcript in your browser and has no server).
+
 ## How c² is worked out
 
 c² follows the same structure as `connection_cost` in [Eve11-ClimateMemory](https://github.com/TheNovacene/Eve11-ClimateMemory) and the impedance in [field-dashboard](https://github.com/TheNovacene/field-dashboard), read for a conversation:
@@ -35,7 +37,7 @@ The first version of this dashboard mixed directions (misreadings raised c, but 
 
 The dashboard follows Sovereign Opacity, the Right to Be Unread ([agent-boundary-experiments, Experiment 3](https://github.com/TheNovacene/agent-boundary-experiments/blob/main/seal/README.md)).
 
-- **Read in memory, never stored.** An uploaded transcript is parsed from memory and nothing is written to disk. (The first version saved every upload to `data/_tmp_transcript` and left it there.)
+- **Never leaves your machine.** The dashboard is a static page. A transcript is read and scored by code running in your own browser (`docs/js/engine.js`) and is gone when the tab closes. There is no server, no account and no upload. (The Streamlit version saved every upload to `data/_tmp_transcript` on its server and left it there.)
 - **Only the weather leaves.** The signature you can download carries metrics, counts, the policy and engine versions and a SHA-256 hash of the input. It carries no words and no names, and code refuses to build one that would.
 - **A model reads only under a grant.** See below.
 
@@ -64,6 +66,7 @@ It has not been run yet. Draft predictions are in [PREDICTIONS.md](PREDICTIONS.m
 |---|---|
 | c² points the right way: talking past each other gives higher impedance and lower impact than building on each other | Tested in code (`tests/`) |
 | Parsing writes nothing to disk | Tested in code |
+| The page and the Python reference give the same numbers | Tested in code on every sample (`tests/test_parity.py`) |
 | The signature is content-free | Tested in code |
 | No model is called without a current grant | Tested in code, with a stand-in that fails if called |
 | Invented quotes are discarded | Tested in code |
@@ -87,27 +90,33 @@ Until December 2026, the counterfactual and metric_inverse files were byte-for-b
 
 ## Run it
 
+The dashboard needs nothing installed: open the page above. To run it locally, serve `docs/` with any static server (a module script won't load from `file://`):
+
+```bash
+python -m http.server -d docs 8000   # http://localhost:8000
+```
+
+The Python reference engine, the tests and the model reading:
+
 ```bash
 pip install -r requirements.txt
-streamlit run app.py          # http://localhost:8501
 python -m pytest -q           # no API key needed, nothing is spent
 ```
 
-Fonts (Fraunces and Inter) are served from `static/fonts`, so the app makes no third-party requests. Usage statistics are off.
+Fonts (Fraunces and Inter) are self-hosted in `docs/fonts`, so the page makes no third-party requests.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `app.py` | The dashboard |
-| `src/preprocess.py` | In-memory parsing of .vtt, .srt and .txt |
+| `docs/index.html`, `docs/js/` | The dashboard: a static page; `engine.js` scores in the browser |
+| `src/preprocess.py` | In-memory parsing of .vtt, .srt and .txt (Python reference) |
 | `src/metrics.py` | E, s, c², I |
 | `src/policy.py` | Policy → practice, keyword baseline |
 | `src/signature.py` | The content-free signature |
 | `src/seal.py` | Grants, checked at action |
 | `src/model_reading.py` | The optional model reading |
 | `samples/` | Synthetic transcripts and the variant generator |
-| `docs/` | A short public page in the Novacene family style |
 | `archive/` | The 2025 browser-only version, unmaintained |
 
 ## Licence
@@ -115,7 +124,7 @@ Fonts (Fraunces and Inter) are served from `static/fonts`, so the app makes no t
 This repository uses a two-tier licence:
 
 - **Public layer** (`/docs`, `/samples`, README): [CC BY-NC-SA 4.0](./LICENSE-PUBLIC), open for non-commercial education and research.
-- **Engine** (`/src`): available under [commercial licence or research partnership](./LICENSE-PRIVATE).
+- **Engine** (`/src`, and its browser port `docs/js/engine.js`): available under [commercial licence or research partnership](./LICENSE-PRIVATE).
 
 For collaboration or licensing: hello@thenovacene.com
 

@@ -11,7 +11,7 @@ import hashlib
 import json
 from datetime import datetime, timezone
 
-ENGINE_VERSION = "mdd-0.2.0"
+ENGINE_VERSION = "mdd-0.3.0"
 FORBIDDEN_KEYS = {"text", "speaker", "speakers_named", "quote", "quotes", "transcript"}
 
 
