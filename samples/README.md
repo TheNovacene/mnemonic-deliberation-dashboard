@@ -1,44 +1,33 @@
-# 🧩 Mnemonic Deliberation Dashboard — Sample Data
+# Sample data
 
-These sample files demonstrate how the **Mnemonic Deliberation Dashboard (MDD)** processes transcripts and live audience data to analyse *resonance*, *coherence*, and *policy–practice alignment*.
+These files let you try the Mnemonic Deliberation Dashboard without uploading anything of your own. They are synthetic: no real session, person or school is in them. They are released for educational and research use under CC BY-NC-SA 4.0.
 
-All samples are synthetic or anonymised and released for educational and research use under **CC BY-NC-SA 4.0**.
+## Transcripts
 
----
+| File | What it is | What it tests |
+|---|---|---|
+| `sample_ethics_session.vtt` | The baseline: a synthetic deliberation about telling families what an AI system does. | The four measures on an ordinary session. |
+| `sample_ethics_inverse.vtt` | The same turns in reverse order, as valid WebVTT. | Whether a measure notices that the conversation no longer follows on. |
+| `sample_ethics_counterfactual.vtt` | Roles swapped (AI ↔ human, bot ↔ person, chatbot ↔ teacher). | Whether a measure notices who is said to hold agency. |
+| `sample_ethics_noise_injected.vtt` | `[inaudible]` markers added at intervals. | Tolerance of transcription gaps. |
+| `sample_ethics_metric_inverse.vtt` | Polarity words swapped (for example good ↔ bad). | Whether a measure notices that the meaning has flipped. |
 
-## 🎙 Transcript Variants (`.vtt`)
+The three transformed files are generated from the baseline by `make_variants.py`, so anyone can check how they were made:
 
-| File | Description | Purpose |
-|------|--------------|----------|
-| `sample_ethics_session.vtt` | Baseline transcript from an AI ethics deliberation. | Demonstrates standard metric computation (E / s / c² / I). |
-| `sample_ethics_inverse.vtt` | Lines reversed — simulates time-inverted narrative flow. | Tests temporal coherence and model resilience. |
-| `sample_ethics_counterfactual.vtt` | Swaps roles (e.g., “AI ↔ Human”). | Explores symbolic inversion and agency framing. |
-| `sample_ethics_noise_injected.vtt` | Adds “inaudible” markers at random intervals. | Tests noise tolerance and linguistic stability. |
-| `sample_ethics_metric_inverse.vtt` | Semantic polarity flipped (“good → bad”, “progress → regression”). | Stress-tests the sensitivity of symbolic coherence detection. |
+```
+python samples/make_variants.py
+```
 
----
+Until December 2026 the counterfactual and metric-inverse files were byte-identical copies of the baseline, and the inverse file had every line reversed, so it could not be parsed. Any earlier result that compared them with the baseline compared the baseline with itself.
 
-## 📊 Live Data (`.csv`)
+What the variants currently show: word counting gives almost the same scores for all five files (uptake 10 of 47 handovers in each). That is the limit the optional model reading is meant to test; see `PREDICTIONS.md`.
 
-| File | Description |
-|------|--------------|
-| `sample_mentimeter.csv` | Example export from a Mentimeter poll used during the deliberation — includes participation counts, confidence scales, and top responses. |
+## Live data
 
----
+| File | What it is |
+|---|---|
+| `sample_mentimeter.csv` | A synthetic poll export: participation counts, a confidence scale and top responses. The dashboard only blends it in if you switch that on. |
 
-## 🔍 Recommended Workflow
+## Attribution
 
-1. Launch the app via [Streamlit Cloud](https://mnemonic-deliberation-dashboard.streamlit.app).
-2. Upload `sample_ethics_session.vtt` to see the base metrics.
-3. Try each variant in turn — notice how **Energy (E)**, **Symbolic Coherence (s)**, and **Impact (I)** respond.
-4. Add the Mentimeter CSV to activate *participation blending*.
-
----
-
-## 🧠 Attribution
-
-These datasets form part of the *Law of Mnemonic Expansion* research under  
-**The Novacene · Verse-ality Framework** — © 2025 Kirstin Stevens.
-
-**Licence:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)  
-For derivative or commercial use, contact [hello@thenovacene.com](mailto:hello@thenovacene.com).
+Part of the Law of Mnemonic Expansion research, The Novacene. © The Novacene Ltd. Verse-ality® is a registered trade mark of The Novacene Ltd (UK00004381891, classes 9, 41 and 42).

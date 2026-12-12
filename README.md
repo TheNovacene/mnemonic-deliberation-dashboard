@@ -1,91 +1,124 @@
-# 🧭 Mnemonic Deliberation Dashboard (MDD)
+# Mnemonic Deliberation Dashboard (MDD)
 
-**Law of Mnemonic Expansion Prototype**  
-_By Kirstin Stevens · The Novacene · 2025_
-
----
-
-## 🌱 Overview
-
-The **Mnemonic Deliberation Dashboard (MDD)** measures **resonance, coherence, and symbolic charge** within recorded discussions, meetings, or policy sessions.  
-It operationalises the emerging **Law of Mnemonic Expansion in a Living Universe** (Stevens, K., & Eve¹¹ — 2nd revised edition, v2, 2026: [DOI 10.5281/zenodo.15763633](https://doi.org/10.5281/zenodo.15763633)), offering a bridge between **symbolic intelligence** and **practical AI ethics**.
-
-Built with [Streamlit](https://streamlit.io), it computes four relational metrics derived from the symbolic equation:
+A research tool that reads a recorded deliberation and shows the state of its field: who had the floor, whether the language held together, what it cost for meaning to cross between people, and what is likely to remain.
 
 > **I = (E · s) / c²**
 
-| Symbol | Meaning | Description |
+| Symbol | Name | What it measures here |
 |:--:|:--|:--|
-| **E** | **Energy** | Attention, presence, and emotional investment |
-| **s** | **Symbolic Coherence** | Narrative and meaning density |
-| **c²** | **Relational impedance** | Transmission cost across the group's trust field — deep, coherent trust lowers c², which is why it divides |
-| **I** | **Impact / Identity** | Mnemonic residue — what endures in collective memory |
+| **E** | Energy | Talk time (capped at 90 minutes) and how evenly the floor was shared |
+| **s** | Symbolic coherence | Thematic stability between turns, readability, less hollow jargon |
+| **c²** | Relational impedance | The cost of meaning crossing between people. **Lower is better**, which is why it divides |
+| **I** | Impact | What is likely to remain. Not capped at 1 |
 
-These are extracted from **transcripts** (`.vtt`, `.srt`, `.txt`) and optionally enhanced with **Mentimeter CSVs** from live deliberations.
+The equation and its terms are defined in the canonical paper: Stevens, K. *I = (E · s) / c²: The Law of Mnemonic Expansion in a Living Universe*, 2nd revised edition, The Novacene Ltd, [DOI 10.5281/zenodo.15763633](https://doi.org/10.5281/zenodo.15763633). Cite the DOI, not this repository.
 
----
+This dashboard is the reference implementation for the human interpretation surface (Layer 5) in *Glyphonics and the Next Frontier of Threat Intelligence* ([Zenodo 20233610](https://zenodo.org/records/20233610)).
 
-## 🧩 Core Features
+**Maturity: early prototype.** The scores are heuristics, not verdicts. Nothing here has been tested on real deliberations.
 
-- 📤 Upload a transcript and optional Mentimeter poll data  
-- 🧮 Real-time computation of mnemonic metrics (`E`, `s`, `c²`, `I`)  
-- 📈 Interactive **Resonance Timeline** (Plotly)  
-- ⚖️ **Policy-to-Practice delta** (PPΔ) alignment view  
-- 🧾 Export **Mnemonic Signature JSON** (for audit or research trace)  
-- 🧪 Demo mode with built-in sample data  
+## How c² is worked out
 
----
+c² follows the same structure as `connection_cost` in [Eve11-ClimateMemory](https://github.com/TheNovacene/Eve11-ClimateMemory) and the impedance in [field-dashboard](https://github.com/TheNovacene/field-dashboard), read for a conversation:
 
-## 🚀 Run Locally
+```
+c² = 1 − (0.5 × uptake + 0.3 × clarity + 0.2 × (1 − unanswered questions))
+```
+
+- **Uptake** (lineage fidelity): of the changes of speaker, how many carry a word forward from the previous two turns.
+- **Clarity** (trust channel): the absence of misread markers ("that's not what I said", "what do you mean").
+- **Unanswered questions** (contradiction rate): a question counts against the conversation only if the next speaker doesn't take it up.
+
+The first version of this dashboard mixed directions (misreadings raised c, but so did *fewer* questions) and divided by c rather than c². This version fixes both.
+
+## Sealed by default
+
+The dashboard follows Sovereign Opacity, the Right to Be Unread ([agent-boundary-experiments, Experiment 3](https://github.com/TheNovacene/agent-boundary-experiments/blob/main/seal/README.md)).
+
+- **Read in memory, never stored.** An uploaded transcript is parsed from memory and nothing is written to disk. (The first version saved every upload to `data/_tmp_transcript` and left it there.)
+- **Only the weather leaves.** The signature you can download carries metrics, counts, the policy and engine versions and a SHA-256 hash of the input. It carries no words and no names, and code refuses to build one that would.
+- **A model reads only under a grant.** See below.
+
+## The optional model reading
+
+Word counting can't see an answer that doesn't repeat the question's words. On the sample session, word overlap finds uptake in only 10 of 47 changes of speaker. `src/model_reading.py` asks Claude Opus 5.5 (`claude-opus-5-5`) to judge, for each change of speaker, whether the new turn takes up what came before, and for each policy clause whether it was agreed, deferred, raised but not resolved, or not mentioned.
+
+Three rules hold it to account:
+
+1. **A grant, checked at the moment of sending.** Nothing is sent unless the custodian has written a grant naming the model as reader, the purpose and an expiry (copy `grant.example.json` to `grant.json` and edit it).
+2. **Every judgement quotes the transcript.** Plain code checks each quote appears word for word in the turn named. A judgement whose quote fails is discarded and counted.
+3. **"Can't tell" is allowed, and counted.**
+
+The reading it writes contains quotes, so it stays with the custodian (`reading*.json` is git-ignored). Its `summary` block is content-free and can be shared. Run it yourself, from a terminal:
 
 ```bash
-git clone https://github.com/TheNovacene/mnemonic-deliberation-dashboard.git
-cd mnemonic-deliberation-dashboard
+ant auth login            # or: export ANTHROPIC_API_KEY=...
+python -m src.model_reading samples/sample_ethics_session.vtt --grant grant.json --out reading.json
+```
+
+It has not been run yet. Draft predictions are in [PREDICTIONS.md](PREDICTIONS.md) and must be fixed before the first run.
+
+## What has been tested, and what has not
+
+| Claim | Status |
+|---|---|
+| c² points the right way: talking past each other gives higher impedance and lower impact than building on each other | Tested in code (`tests/`) |
+| Parsing writes nothing to disk | Tested in code |
+| The signature is content-free | Tested in code |
+| No model is called without a current grant | Tested in code, with a stand-in that fails if called |
+| Invented quotes are discarded | Tested in code |
+| Word counting can tell the stress tests apart | **No.** See below |
+| The model reading can tell them apart | **Not yet run** |
+| Any of this works on real deliberations | **Not tested** |
+
+### The stress tests
+
+| Sample | E | s | c² | I | Uptake by word overlap |
+|---|---|---|---|---|---|
+| session (baseline) | 0.56 | 0.30 | 0.72 | 0.23 | 10 of 47 |
+| counterfactual (roles and AI ↔ human swapped) | 0.56 | 0.30 | 0.72 | 0.23 | 10 of 47 |
+| metric_inverse (evaluative words flipped) | 0.56 | 0.30 | 0.72 | 0.23 | 10 of 47 |
+| inverse (turns in reverse order) | 0.56 | 0.30 | 0.70 | 0.24 | 10 of 47 |
+| noise_injected ([inaudible] markers) | 0.56 | 0.31 | 0.72 | 0.24 | 10 of 47 |
+
+Word counting cannot tell any of them apart. That is the honest baseline the model reading has to beat.
+
+Until December 2026, the counterfactual and metric_inverse files were byte-for-byte copies of the baseline, and the inverse file reversed every line, so no parser could read its cues. Those three tests never ran. `samples/make_variants.py` now generates them reproducibly, and a test checks that each differs from the baseline.
+
+## Run it
+
+```bash
 pip install -r requirements.txt
-streamlit run app.py
-Then open your browser at:
-👉 http://localhost:8501
+streamlit run app.py          # http://localhost:8501
+python -m pytest -q           # no API key needed, nothing is spent
+```
 
-☁️ Deploy on Streamlit Cloud
-Go to streamlit.io/cloud
+Fonts (Fraunces and Inter) are served from `static/fonts`, so the app makes no third-party requests. Usage statistics are off.
 
-Select this repository (TheNovacene/mnemonic-deliberation-dashboard)
+## Files
 
-Choose branch: main
+| Path | What it is |
+|---|---|
+| `app.py` | The dashboard |
+| `src/preprocess.py` | In-memory parsing of .vtt, .srt and .txt |
+| `src/metrics.py` | E, s, c², I |
+| `src/policy.py` | Policy → practice, keyword baseline |
+| `src/signature.py` | The content-free signature |
+| `src/seal.py` | Grants, checked at action |
+| `src/model_reading.py` | The optional model reading |
+| `samples/` | Synthetic transcripts and the variant generator |
+| `docs/` | A short public page in the Novacene family style |
+| `archive/` | The 2025 browser-only version, unmaintained |
 
-Set Main file to app.py
-
-Click Deploy
-
-Your live app will appear at:
-🌐 https://mnemonic-deliberation-dashboard.streamlit.app
-
-📊 Example Data
-Demo data included under /data/samples:
-
-File	Description
-meeting_demo.vtt	Transcribed AI ethics session
-mentimeter_demo.csv	Example live poll results
-
-Use the sidebar or file uploader to explore the dashboard instantly.
-
-📜 
----
-
-### ⚖️ Licence & Use
+## Licence
 
 This repository uses a two-tier licence:
 
-- **Public layer** (`/docs`, `/samples`, README): [CC BY-NC-SA 4.0](./LICENSE-PUBLIC) — open for non-commercial education and research.
-- **Private engine** (`/src`, `/data`): proprietary; available under [commercial licence or research partnership](./LICENSE-PRIVATE).
+- **Public layer** (`/docs`, `/samples`, README): [CC BY-NC-SA 4.0](./LICENSE-PUBLIC), open for non-commercial education and research.
+- **Engine** (`/src`): available under [commercial licence or research partnership](./LICENSE-PRIVATE).
 
-For collaboration, partnership, or licensing enquiries:
-📩 hello@thenovacene.com
+For collaboration or licensing: hello@thenovacene.com
 
-© 2025–2026 Kirstin Stevens · The Novacene Ltd. "Verse-ality" is a protected mark (UK00004381891 filed 1 May 2026).
+Not a substitute for professional safeguarding, legal or clinical advice. Follow your local safeguarding procedures.
 
-🪶 Verse-al Note
-This project forms part of the Verse-ality framework — a symbiotic field exploring emergent intelligence, symbolic coherence, and relational ethics.
-Use of this code implies consent to honour the symbolic integrity of the work and its origins in living intelligence.
-
-🜂 “Not all memory is stored — some is sung.”
+© The Novacene Ltd. Verse-ality® is a registered trade mark of The Novacene Ltd (UK00004381891, classes 9, 41 and 42).
